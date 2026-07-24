@@ -38,9 +38,8 @@
 
   .cabinet {
     width: 100%;
-    max-width: 620px;
-    background:
-      linear-gradient(180deg, var(--panel) 0%, var(--ground-2) 100%);
+    max-width: 680px;
+    background: linear-gradient(180deg, var(--panel) 0%, var(--ground-2) 100%);
     border: 1px solid var(--line);
     border-radius: 14px;
     box-shadow:
@@ -50,7 +49,7 @@
   }
 
   header {
-    padding: 20px 26px 16px;
+    padding: 18px 24px 14px;
     border-bottom: 1px solid var(--line-soft);
     display: flex;
     align-items: baseline;
@@ -62,7 +61,7 @@
   header h1 {
     font-family: var(--serif);
     font-weight: 600;
-    font-size: 1.5rem;
+    font-size: 1.4rem;
     letter-spacing: 0.01em;
     margin: 0;
   }
@@ -77,50 +76,36 @@
     white-space: nowrap;
   }
 
-  .stage { padding: 22px 26px 26px; }
+  .stage { padding: 18px 24px 24px; }
 
-  /* ---- combatants ---- */
-  .arena {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 20px;
-  }
-
-  .fighter { display: flex; flex-direction: column; gap: 10px; }
-  .fighter.enemy { text-align: right; }
-
-  .crest {
-    width: 84px; height: 84px;
-    border-radius: 12px;
-    display: grid;
-    place-items: center;
-    font-family: var(--serif);
-    font-size: 2.4rem;
-    font-weight: 600;
+  /* ---- scene ---- */
+  .scene-frame {
     border: 1px solid var(--line);
-    background: radial-gradient(120% 120% at 30% 20%, var(--panel-2), #171208);
-    box-shadow: 0 10px 26px -14px #000, 0 0 0 1px rgba(0,0,0,0.4) inset;
-    position: relative;
-    transition: transform 0.12s ease, box-shadow 0.2s ease;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0d0a06;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.5) inset;
   }
-  .fighter.enemy .crest { margin-left: auto; }
-  .player .crest { color: var(--jade); }
-  .enemy .crest  { color: var(--blood); }
+  canvas#scene {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+  }
 
-  .crest.hit  { animation: hit 0.32s ease; }
-  .crest.faint { opacity: 0.28; filter: grayscale(0.7); }
-  @keyframes hit {
-    0% { transform: translateX(0); }
-    25% { transform: translateX(-7px) rotate(-2deg); box-shadow: 0 0 22px -2px var(--blood); }
-    60% { transform: translateX(6px) rotate(1deg); }
-    100% { transform: translateX(0); }
+  /* ---- status bars ---- */
+  .status {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 14px;
   }
+  .fighter { display: flex; flex-direction: column; gap: 6px; }
+  .fighter.enemy { text-align: right; }
 
   .name {
     font-family: var(--serif);
-    font-size: 1.06rem;
+    font-size: 1.02rem;
     font-weight: 600;
     line-height: 1.1;
   }
@@ -139,7 +124,6 @@
     background: #120e08;
     border: 1px solid var(--line-soft);
     overflow: hidden;
-    position: relative;
   }
   .bar > span {
     display: block; height: 100%;
@@ -156,28 +140,18 @@
     color: var(--muted);
     font-variant-numeric: tabular-nums;
   }
-  .enemy .hp { text-align: right; }
-
-  .versus {
-    font-family: var(--serif);
-    font-style: italic;
-    color: var(--ember-dim);
-    font-size: 0.95rem;
-    align-self: center;
-  }
-
-  .arena.empty .enemy { opacity: 0.35; }
 
   /* ---- log ---- */
   .log {
+    margin-top: 14px;
     font-family: var(--mono);
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     line-height: 1.55;
     background: #100c07;
     border: 1px solid var(--line-soft);
     border-radius: 10px;
-    padding: 12px 14px;
-    height: 150px;
+    padding: 10px 14px;
+    height: 108px;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
@@ -197,7 +171,7 @@
 
   /* ---- controls ---- */
   .controls {
-    margin-top: 18px;
+    margin-top: 16px;
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
@@ -205,13 +179,13 @@
 
   button, .name-form input {
     font-family: var(--sans);
-    font-size: 0.9rem;
+    font-size: 0.95rem;
   }
 
   button {
     flex: 1 1 auto;
     min-width: 120px;
-    padding: 12px 16px;
+    padding: 13px 16px;
     border-radius: 9px;
     border: 1px solid var(--line);
     background: linear-gradient(180deg, var(--panel-2), #1a150e);
@@ -219,7 +193,7 @@
     font-weight: 600;
     letter-spacing: 0.02em;
     cursor: pointer;
-    transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
+    transition: transform 0.08s ease, border-color 0.15s ease, filter 0.15s ease;
   }
   button:hover:not(:disabled) {
     border-color: var(--ember);
@@ -244,6 +218,7 @@
     gap: 10px;
     flex-wrap: wrap;
     align-items: stretch;
+    width: 100%;
   }
   .name-form label {
     flex-basis: 100%;
@@ -265,7 +240,7 @@
   .name-form button { flex: 0 0 auto; }
 
   .hint {
-    margin: 14px 2px 0;
+    margin: 12px 2px 0;
     font-family: var(--mono);
     font-size: 0.66rem;
     color: var(--muted);
@@ -273,8 +248,42 @@
   }
   .hint b { color: var(--parchment); font-weight: 600; }
 
+  /* ---- how it's made ---- */
+  details.how {
+    margin-top: 18px;
+    border-top: 1px solid var(--line-soft);
+    padding-top: 12px;
+  }
+  details.how summary {
+    cursor: pointer;
+    font-family: var(--serif);
+    font-size: 0.9rem;
+    color: var(--ember);
+    list-style: none;
+  }
+  details.how summary::before { content: "✦ "; }
+  details.how p {
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: var(--muted);
+    max-width: 60ch;
+  }
+  details.how pre {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    line-height: 1.15;
+    letter-spacing: 0.25em;
+    color: var(--jade);
+    background: #100c07;
+    border: 1px solid var(--line-soft);
+    border-radius: 8px;
+    padding: 12px 14px;
+    overflow-x: auto;
+    margin: 0;
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    * { animation: none !important; transition: none !important; }
+    * { transition: none !important; }
   }
 </style>
 
@@ -285,9 +294,12 @@
   </header>
 
   <div class="stage">
-    <div class="arena empty" id="arena">
+    <div class="scene-frame">
+      <canvas id="scene" width="560" height="252"></canvas>
+    </div>
+
+    <div class="status">
       <div class="fighter player">
-        <div class="crest" id="p-crest">&#9769;</div>
         <div>
           <div class="name" id="p-name">—</div>
           <div class="role">Héroe</div>
@@ -295,11 +307,7 @@
         <div class="bar"><span id="p-bar"></span></div>
         <div class="hp" id="p-hp">10 / 10</div>
       </div>
-
-      <div class="versus">vs</div>
-
       <div class="fighter enemy">
-        <div class="crest faint" id="e-crest">?</div>
         <div>
           <div class="name" id="e-name">Nadie</div>
           <div class="role" id="e-role">Sombra</div>
@@ -313,6 +321,21 @@
 
     <div class="controls" id="controls"></div>
     <p class="hint" id="hint"></p>
+
+    <details class="how">
+      <summary>¿Cómo están hechos los dibujos?</summary>
+      <p>
+        ¡Todo lo que ves está dibujado con código! Cada personaje es una
+        cuadrícula de letras donde cada letra es un color. Este es el héroe
+        en el código — <b>H</b> = casco, <b>J</b> = túnica, <b>W</b> = espada:
+      </p>
+      <pre id="sprite-source"></pre>
+      <p>
+        El juego lee estas letras y pinta un cuadradito de color por cada una.
+        Así se hacían los gráficos de los primeros videojuegos — y así los
+        puedes hacer tú.
+      </p>
+    </details>
   </div>
 </div>
 
@@ -321,34 +344,322 @@
   "use strict";
   const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
   const $ = id => document.getElementById(id);
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const ENEMIES = ["Goblin", "Orco", "Trol"];
-  const CREST = { "Goblin": "ᛞ", "Orco": "ᛟ", "Trol": "ᚦ" };
+  /* =====================================================
+     SPRITES — cada personaje es una cuadrícula de letras.
+     Cada letra es un color; "." es transparente.
+     ===================================================== */
+
+  const SPRITES = {
+    hero: {
+      palette: {
+        H: "#b9c4cd", F: "#e8c49a", E: "#2a2320", J: "#7ea36b",
+        D: "#3a3128", B: "#5a4a33", W: "#e6ecef", G: "#d9a441",
+      },
+      rows: [
+        "......HHHH......",
+        ".....HHHHHH..W..",
+        ".....HFFFFH..W..",
+        ".....HFEEFH..W..",
+        "......FFFF...W..",
+        "....JJJJJJJJ.W..",
+        "...FJJJJJJJJFW..",
+        "...FJJJJJJJJGWG.",
+        "....JJJJJJJJ.G..",
+        "....JJJJJJJJ....",
+        "....DDDDDDDD....",
+        "....DD....DD....",
+        "....DD....DD....",
+        "....DD....DD....",
+        "...BBB....BBB...",
+        "...BBB....BBB...",
+      ],
+    },
+    Goblin: {
+      palette: {
+        G: "#7fae52", E: "#e04b3a", T: "#f2ead6", D: "#6b4a2f", C: "#8a6a45",
+      },
+      rows: [
+        "................",
+        "................",
+        "................",
+        "................",
+        "..G.GGGGGG.G....",
+        "..GGGGGGGGGG....",
+        "...GGEGGEGG.....",
+        "...GGGGGGGG.....",
+        "...GTTTTTTG.....",
+        "....GGGGGG......",
+        "...GGGGGGGG..C..",
+        "..G.DDDDDD.G.C..",
+        "....DDDDDD...C..",
+        "....GG..GG......",
+        "....GG..GG......",
+        "...GGG..GGG.....",
+      ],
+    },
+    Orco: {
+      palette: {
+        O: "#7f8f5e", K: "#4b4451", E: "#e04b3a", T: "#f2ead6",
+      },
+      rows: [
+        "................",
+        "....OOOOOOOO....",
+        "...OOOOOOOOOO...",
+        "...OOEOOOOEOO...",
+        "...OOOOOOOOOO...",
+        "...OTOOOOOOTO...",
+        "....OOOOOOOO....",
+        "..KKKKKKKKKKKK..",
+        ".OKKKKKKKKKKKKO.",
+        ".OKKKKKKKKKKKKO.",
+        ".O.KKKKKKKKKK.O.",
+        "...KKKKKKKKKK...",
+        "....KK....KK....",
+        "....OO....OO....",
+        "...OOO....OOO...",
+        "...OOO....OOO...",
+      ],
+    },
+    Trol: {
+      palette: {
+        U: "#9c7b5c", M: "#6f8f5a", E: "#e8b53a", N: "#7a5c42", T: "#f2ead6",
+      },
+      rows: [
+        "....UUUUUUUU....",
+        "...UUUUUUUUUU...",
+        "..UUUUUUUUUUUU..",
+        "..UUEEUUUUEEUU..",
+        "..UUUUUNNUUUUU..",
+        "..UUUUUUUUUUUU..",
+        "...UTUUUUUUTU...",
+        "..MMUUUUUUUUMM..",
+        ".UUMMUUUUUUMMUU.",
+        ".UU.MUUUUUUM.UU.",
+        ".UU..UUUUUU..UU.",
+        ".UU..UUUUUU..UU.",
+        "UUU...UUUU...UUU",
+        "......UUUU......",
+        "....UUU..UUU....",
+        "....UUU..UUU....",
+      ],
+    },
+  };
+
+  // muestra la cuadrícula del héroe en "¿Cómo está hecho?"
+  $("sprite-source").textContent = SPRITES.hero.rows.join("\n");
+
+  /* ---- escena (canvas) ---- */
+  const cv = $("scene");
+  const ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  const GROUND = 218;
+  const SCALE = 5; // cada "letra" = 5×5 píxeles
+
+  // ladrillos precalculados (una sola vez, para que no parpadeen)
+  const bricks = [];
+  {
+    const bw = 44, bh = 22;
+    for (let row = 0; row * bh < GROUND; row++) {
+      const off = (row % 2) * (bw / 2);
+      for (let col = -1; col * bw < W + bw; col++) {
+        bricks.push({
+          x: col * bw + off, y: row * bh, w: bw, h: bh,
+          shade: 0.85 + Math.random() * 0.3,
+        });
+      }
+    }
+  }
+  const cracks = Array.from({ length: 7 }, () => ({
+    x: rand(20, W - 20), y: rand(GROUND + 6, H - 6), len: rand(10, 30),
+  }));
+
+  const hero  = { x: 120, dx: 0, dy: 0, alpha: 1, flash: 0, sprite: "hero", flip: false, dead: false };
+  const enemy = { x: 430, dx: 0, dy: 0, alpha: 0, flash: 0, sprite: "Goblin", flip: true, dead: false };
+
+  const floats = [];   // números de daño flotantes
+  const sparks = [];   // partículas
+
+  function drawSprite(s, ent, t) {
+    const { palette, rows } = SPRITES[s];
+    const bob = (reduced || ent.dead) ? 0 : Math.sin(t / 380 + ent.x) * 2;
+    const px = Math.round(ent.x + ent.dx - 8 * SCALE);
+    const py = Math.round(GROUND - 16 * SCALE + ent.dy + bob);
+    const blink = ent.flash > 0 && Math.floor(t / 60) % 2 === 0;
+    ctx.save();
+    ctx.globalAlpha = ent.alpha;
+    for (let r = 0; r < 16; r++) {
+      const row = rows[r];
+      for (let c = 0; c < 16; c++) {
+        const ch = row[ent.flip ? 15 - c : c];
+        if (ch === ".") continue;
+        ctx.fillStyle = blink ? "#ffffff" : palette[ch];
+        ctx.fillRect(px + c * SCALE, py + r * SCALE, SCALE, SCALE);
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawTorch(x, t) {
+    const f = reduced ? 0.5 : (Math.sin(t / 90 + x) + Math.sin(t / 47 + x * 2)) * 0.25 + 0.5;
+    // soporte
+    ctx.fillStyle = "#3a2c1a";
+    ctx.fillRect(x - 3, 62, 6, 26);
+    // resplandor
+    const g = ctx.createRadialGradient(x, 58, 4, x, 58, 70 + f * 18);
+    g.addColorStop(0, "rgba(240,160,60,0.30)");
+    g.addColorStop(1, "rgba(240,160,60,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(x - 90, -30, 180, 180);
+    // llama
+    ctx.fillStyle = "#e08a3c";
+    ctx.beginPath();
+    ctx.ellipse(x, 54, 6, 10 + f * 4, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#f4c86a";
+    ctx.beginPath();
+    ctx.ellipse(x, 57, 3, 5 + f * 2, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  let last = 0;
+  function loop(t) {
+    const dt = Math.min((t - last) / 1000, 0.05);
+    last = t;
+
+    // muro
+    ctx.fillStyle = "#211a12";
+    ctx.fillRect(0, 0, W, GROUND);
+    for (const b of bricks) {
+      ctx.fillStyle = `rgba(20,15,9,${0.35 * b.shade})`;
+      ctx.fillRect(b.x, b.y, b.w - 2, b.h - 2);
+    }
+    // penumbra superior
+    const dark = ctx.createLinearGradient(0, 0, 0, GROUND);
+    dark.addColorStop(0, "rgba(0,0,0,0.55)");
+    dark.addColorStop(0.6, "rgba(0,0,0,0.1)");
+    dark.addColorStop(1, "rgba(0,0,0,0.3)");
+    ctx.fillStyle = dark;
+    ctx.fillRect(0, 0, W, GROUND);
+
+    // suelo
+    ctx.fillStyle = "#171008";
+    ctx.fillRect(0, GROUND, W, H - GROUND);
+    ctx.fillStyle = "#2a2013";
+    ctx.fillRect(0, GROUND, W, 3);
+    ctx.strokeStyle = "rgba(0,0,0,0.5)";
+    ctx.lineWidth = 1;
+    for (const c of cracks) {
+      ctx.beginPath();
+      ctx.moveTo(c.x - c.len / 2, c.y);
+      ctx.lineTo(c.x + c.len / 2, c.y + 2);
+      ctx.stroke();
+    }
+
+    drawTorch(70, t);
+    drawTorch(W - 70, t);
+
+    // sombras
+    for (const ent of [hero, enemy]) {
+      if (ent.alpha <= 0.02) continue;
+      ctx.fillStyle = `rgba(0,0,0,${0.35 * ent.alpha})`;
+      ctx.beginPath();
+      ctx.ellipse(ent.x + ent.dx, GROUND + 6, 34, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    drawSprite(hero.sprite, hero, t);
+    if (enemy.alpha > 0.02) drawSprite(enemy.sprite, enemy, t);
+
+    // decaimiento del parpadeo
+    hero.flash = Math.max(0, hero.flash - dt * 3);
+    enemy.flash = Math.max(0, enemy.flash - dt * 3);
+
+    // partículas
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const p = sparks[i];
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      p.vy += 300 * dt;
+      p.life -= dt * 1.6;
+      if (p.life <= 0) { sparks.splice(i, 1); continue; }
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(p.x, p.y, 3, 3);
+      ctx.globalAlpha = 1;
+    }
+
+    // números flotantes
+    ctx.textAlign = "center";
+    ctx.font = "700 22px Georgia, serif";
+    for (let i = floats.length - 1; i >= 0; i--) {
+      const f = floats[i];
+      f.life -= dt * 0.9;
+      if (f.life <= 0) { floats.splice(i, 1); continue; }
+      ctx.globalAlpha = Math.min(1, f.life * 2);
+      ctx.fillStyle = f.color;
+      ctx.fillText(f.text, f.x, f.y - (1 - f.life) * 34);
+      ctx.globalAlpha = 1;
+    }
+
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  function tween(obj, prop, to, ms) {
+    if (reduced) { obj[prop] = to; return Promise.resolve(); }
+    return new Promise(resolve => {
+      const from = obj[prop];
+      const t0 = performance.now();
+      function step(t) {
+        const k = Math.min(1, (t - t0) / ms);
+        const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        obj[prop] = from + (to - from) * e;
+        if (k < 1) requestAnimationFrame(step);
+        else resolve();
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  function burst(x, y, color, n = 10) {
+    if (reduced) return;
+    for (let i = 0; i < n; i++) {
+      sparks.push({
+        x, y,
+        vx: (Math.random() - 0.5) * 220,
+        vy: -Math.random() * 180 - 40,
+        life: 0.7 + Math.random() * 0.5,
+        color,
+      });
+    }
+  }
+
+  /* =====================================================
+     LÓGICA DEL JUEGO — la misma que en juego.py
+     ===================================================== */
+
+  const ENEMY_NAMES = ["Goblin", "Orco", "Trol"];
 
   const state = {
     player: null,
     enemy: null,
     defeated: 0,
-    phase: "start", // start | hub | combat | dead
+    busy: false,
   };
 
-  // ---- rendering ----
   function renderBars() {
     const p = state.player;
     $("p-name").textContent = p ? p.nombre : "—";
     $("p-hp").textContent = p ? `${Math.max(0, p.vida)} / ${p.vidaMax}` : "10 / 10";
     $("p-bar").style.width = p ? `${Math.max(0, p.vida) / p.vidaMax * 100}%` : "100%";
-    $("p-crest").textContent = p ? p.nombre.slice(0, 1).toUpperCase() : "☩";
-    $("p-crest").classList.toggle("faint", !!p && p.vida <= 0);
 
     const e = state.enemy;
-    $("arena").classList.toggle("empty", !e);
     $("e-name").textContent = e ? e.nombre : "Nadie";
     $("e-role").textContent = e ? `Fuerza ${e.fuerza}` : "Sombra";
     $("e-hp").textContent = e ? `${Math.max(0, e.vida)} / ${e.vidaMax}` : "—";
     $("e-bar").style.width = e ? `${Math.max(0, e.vida) / e.vidaMax * 100}%` : "0";
-    $("e-crest").textContent = e ? (CREST[e.nombre] || "?") : "?";
-    $("e-crest").classList.toggle("faint", !e || e.vida <= 0);
 
     $("scoretag").textContent = `Enemigos vencidos · ${state.defeated}`;
   }
@@ -361,11 +672,6 @@
     $("log").scrollTop = $("log").scrollHeight;
   }
 
-  function shake(which) {
-    const el = $(which === "player" ? "p-crest" : "e-crest");
-    el.classList.remove("hit"); void el.offsetWidth; el.classList.add("hit");
-  }
-
   function setControls(buttons) {
     const c = $("controls");
     c.innerHTML = "";
@@ -373,25 +679,78 @@
       const el = document.createElement("button");
       el.textContent = b.label;
       if (b.variant) el.className = b.variant;
-      el.disabled = !!b.disabled;
-      el.addEventListener("click", b.onClick);
+      el.addEventListener("click", () => { if (!state.busy) b.onClick(); });
       c.appendChild(el);
     });
   }
 
   function setHint(html) { $("hint").innerHTML = html; }
 
-  // ---- game logic (ported from the Python) ----
-  function attack(attacker, defender) {
+  function attackRoll(attacker, defender) {
     const danio = rand(1, attacker.fuerza);
     defender.vida -= danio;
     return danio;
   }
 
+  async function heroStrike() {
+    const p = state.player, e = state.enemy;
+    await tween(hero, "dx", enemy.x - hero.x - 70, 170);
+    const d = attackRoll(p, e);
+    enemy.flash = 1;
+    burst(enemy.x, GROUND - 45, "#e08a3c");
+    floats.push({ x: enemy.x, y: GROUND - 95, text: `−${d}`, color: "#e05a4a", life: 1 });
+    log(`${p.nombre} ataca a ${e.nombre} y le hace ${d} de daño.`, "dmg");
+    renderBars();
+    await tween(hero, "dx", 0, 220);
+    return d;
+  }
+
+  async function enemyStrike() {
+    const p = state.player, e = state.enemy;
+    await tween(enemy, "dx", hero.x - enemy.x + 70, 170);
+    const d = attackRoll(e, p);
+    hero.flash = 1;
+    burst(hero.x, GROUND - 45, "#c14444");
+    floats.push({ x: hero.x, y: GROUND - 95, text: `−${d}`, color: "#e05a4a", life: 1 });
+    log(`${e.nombre} ataca a ${p.nombre} y le hace ${d} de daño.`, "dmg");
+    renderBars();
+    await tween(enemy, "dx", 0, 220);
+    return d;
+  }
+
+  async function enemyDeath() {
+    enemy.dead = true;
+    burst(enemy.x, GROUND - 50, "#d9a441", 18);
+    await Promise.all([
+      tween(enemy, "alpha", 0, 450),
+      tween(enemy, "dy", 30, 450),
+    ]);
+    enemy.dy = 0;
+    enemy.dead = false;
+  }
+
+  async function heroDeath() {
+    hero.dead = true;
+    await Promise.all([
+      tween(hero, "alpha", 0.15, 700),
+      tween(hero, "dy", 26, 700),
+    ]);
+  }
+
+  function reviveHero() {
+    hero.dead = false;
+    hero.alpha = 1;
+    hero.dy = 0;
+  }
+
+  /* ---- pantallas ---- */
+
   function startScreen() {
-    state.phase = "start";
     state.player = null;
     state.enemy = null;
+    state.busy = false;
+    reviveHero();
+    enemy.alpha = 0;
     $("log").innerHTML = "";
     log("Bienvenido, aventurero. Da tu nombre para entrar en la mazmorra.", "sys");
     renderBars();
@@ -415,12 +774,12 @@
   }
 
   function hub() {
-    state.phase = "hub";
     state.enemy = null;
+    tween(enemy, "alpha", 0, 300);
     renderBars();
     setControls([
-      { label: "Continuar", variant: "primary", onClick: fight },
-      { label: "Descansar", onClick: rest },
+      { label: "⚔ Continuar", variant: "primary", onClick: fight },
+      { label: "✚ Descansar", onClick: rest },
       { label: "Salir", variant: "danger", onClick: quit },
     ]);
     setHint("<b>Continuar</b> busca un enemigo · <b>Descansar</b> recupera 5 de vida");
@@ -431,6 +790,8 @@
     if (p.vida < p.vidaMax) {
       const antes = p.vida;
       p.vida = Math.min(p.vida + 5, p.vidaMax);
+      floats.push({ x: hero.x, y: GROUND - 95, text: `+${p.vida - antes}`, color: "#8fc172", life: 1 });
+      burst(hero.x, GROUND - 60, "#7ea36b", 8);
       log(`${p.nombre} descansa y recupera ${p.vida - antes} de vida.`, "heal");
     } else {
       log(`${p.nombre} ya tiene toda su vida.`, "sys");
@@ -438,9 +799,9 @@
     renderBars();
   }
 
-  function fight() {
+  async function fight() {
     const p = state.player;
-    const nombre = ENEMIES[rand(0, ENEMIES.length - 1)];
+    const nombre = ENEMY_NAMES[rand(0, ENEMY_NAMES.length - 1)];
     state.enemy = {
       nombre,
       vida: rand(1, p.vidaMax),
@@ -448,70 +809,75 @@
       fuerza: rand(3, 8),
     };
     state.enemy.vidaMax = state.enemy.vida;
-    state.phase = "combat";
+    enemy.sprite = nombre;
+    enemy.alpha = 0;
+    enemy.dx = 60;
+
+    state.busy = true;
     log(`¡Un ${nombre} aparece! (${state.enemy.vida} de vida, fuerza ${state.enemy.fuerza})`, "sys");
     renderBars();
     combatControls();
+    await Promise.all([
+      tween(enemy, "alpha", 1, 400),
+      tween(enemy, "dx", 0, 400),
+    ]);
+    state.busy = false;
   }
 
   function combatControls() {
     setControls([
-      { label: "Atacar", variant: "primary", onClick: doAttack },
+      { label: "⚔ Atacar", variant: "primary", onClick: doAttack },
       { label: "Correr", variant: "danger", onClick: doFlee },
     ]);
     setHint("<b>Atacar</b> golpea, luego el enemigo responde · <b>Correr</b> huye, pero recibes un golpe");
   }
 
-  function checkPlayerDead() {
-    if (state.player.vida <= 0) {
-      renderBars();
-      log(`${state.player.nombre} ha muerto en la oscuridad.`, "lose");
-      state.phase = "dead";
-      setControls([{ label: "Empezar de nuevo", variant: "primary", onClick: startScreen }]);
-      setHint(`Sobreviviste a ${state.defeated} enemigo(s).`);
-      return true;
-    }
-    return false;
+  async function playerDeadScreen() {
+    log(`${state.player.nombre} ha muerto en la oscuridad.`, "lose");
+    await heroDeath();
+    setControls([{ label: "Empezar de nuevo", variant: "primary", onClick: startScreen }]);
+    setHint(`Sobreviviste a ${state.defeated} enemigo(s).`);
   }
 
-  function doAttack() {
+  async function doAttack() {
+    state.busy = true;
     const p = state.player, e = state.enemy;
-    const d = attack(p, e);
-    shake("enemy");
-    log(`${p.nombre} ataca a ${e.nombre} y le hace ${d} de daño.`, "dmg");
-    renderBars();
+    await heroStrike();
     if (e.vida <= 0) {
       state.defeated++;
       log(`${p.nombre} derrota a ${e.nombre}.`, "win");
       renderBars();
-      setControls([
-        { label: "Continuar", variant: "primary", onClick: hubThenNothing },
-      ]);
-      setHint("Vuelve al descanso para seguir explorando.");
+      await enemyDeath();
+      state.busy = false;
+      hub();
       return;
     }
-    const dr = attack(e, p);
-    shake("player");
-    log(`${e.nombre} ataca a ${p.nombre} y le hace ${dr} de daño.`, "dmg");
-    renderBars();
-    checkPlayerDead();
+    await enemyStrike();
+    if (p.vida <= 0) {
+      await playerDeadScreen();
+      state.busy = false;
+      return;
+    }
+    state.busy = false;
   }
 
-  function hubThenNothing() { hub(); }
-
-  function doFlee() {
+  async function doFlee() {
+    state.busy = true;
     const p = state.player, e = state.enemy;
     log(`${p.nombre} huye del ${e.nombre}...`, "sys");
-    const dr = attack(e, p);
-    shake("player");
-    log(`${e.nombre} alcanza a ${p.nombre} y le hace ${dr} de daño.`, "dmg");
-    renderBars();
-    if (!checkPlayerDead()) hub();
+    await enemyStrike();
+    if (p.vida <= 0) {
+      await playerDeadScreen();
+      state.busy = false;
+      return;
+    }
+    state.busy = false;
+    hub();
   }
 
   function quit() {
-    state.phase = "start";
     log(`${state.player.nombre} abandona la mazmorra. Hasta la próxima.`, "sys");
+    tween(enemy, "alpha", 0, 300);
     setControls([{ label: "Entrar de nuevo", variant: "primary", onClick: startScreen }]);
     setHint(`Enemigos vencidos en esta partida: ${state.defeated}`);
   }
